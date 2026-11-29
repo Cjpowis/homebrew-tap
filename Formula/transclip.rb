@@ -1,13 +1,15 @@
 class Transclip < Formula
   desc "YouTube transcripts straight to your clipboard, even over SSH"
   homepage "https://github.com/Cjpowis/transclip"
-  url "https://github.com/Cjpowis/transclip/releases/download/v0.2.0/transclip-0.2.0-aarch64-apple-darwin.tar.gz"
-  sha256 "fb87d4d512fd3130ef1c265b37b5e913665fb32d72f4b1235baa729db8553730"
+  url "https://github.com/Cjpowis/transclip/releases/download/v0.3.0/transclip-0.3.0-aarch64-apple-darwin.tar.gz"
+  sha256 "d35d9d09ea749ef6c6c57a1e953bd080595a93ef33e57484c4dd34545db95867"
   license "MIT"
 
   depends_on arch: :arm64
   depends_on "ffmpeg"
-  depends_on :macos
+  # The download is built for macOS 13.4 and newer (the speech engine it
+  # links needs it); Homebrew can only say "13", so the caveat says 13.4.
+  depends_on macos: :ventura
   depends_on "yt-dlp"
 
   # NVIDIA's speech model, installed with Transclip so it's there from the
@@ -43,6 +45,7 @@ class Transclip < Formula
 
   def install
     bin.install "transclip"
+    doc.install "THIRD-PARTY-NOTICES.txt"
     # The names Transclip's speech library looks for. The encoder's weights
     # keep their name, because the encoder file refers to them by it.
     model = pkgshare/"models/parakeet-unified-en-0.6b-int8"
@@ -65,12 +68,21 @@ class Transclip < Formula
         brew upgrade --fetch-HEAD yt-dlp
 
       NVIDIA's speech model (about 650 MB) is installed with Transclip, and
-      removed with it by brew uninstall transclip.
+      removed with it by brew uninstall transclip. If Transclip 0.2 downloaded
+      it into your home folder, free those 650 MB with:
+        transclip --delete-model
+
+      If you say yes to keeping your transcripts, they're kept in
+        ~/Library/Application Support/transclip/transclip.db
+      and stay there after brew uninstall transclip.
+
+      Transclip needs macOS 13.4 or newer.
     EOS
   end
 
   test do
-    assert_match "transclip", shell_output("#{bin}/transclip --version")
+    assert_match version.to_s, shell_output("#{bin}/transclip --version")
+    assert_path_exists doc/"THIRD-PARTY-NOTICES.txt"
     assert_path_exists pkgshare/"models/parakeet-unified-en-0.6b-int8/encoder.onnx"
   end
 end
