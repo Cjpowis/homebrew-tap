@@ -1,8 +1,8 @@
 class Transclip < Formula
   desc "YouTube, Facebook and Apple Podcasts transcripts straight to your clipboard"
   homepage "https://github.com/Cjpowis/transclip"
-  url "https://github.com/Cjpowis/transclip/releases/download/v0.6.1/transclip-0.6.1-aarch64-apple-darwin.tar.gz"
-  sha256 "e8af4598ad9696c396f460228f0fc20e4e2cfdcb17a5470cdf79b806792fedd0"
+  url "https://github.com/Cjpowis/transclip/releases/download/v0.7.0/transclip-0.7.0-aarch64-apple-darwin.tar.gz"
+  sha256 "cdfd23bd87cd83cebebb3540725f4c0114ac83a68958323ffb707f62ab0c82d2"
   license "MIT"
 
   depends_on arch: :arm64
